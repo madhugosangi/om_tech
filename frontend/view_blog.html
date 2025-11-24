@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>View Blog</title>
+    <link rel="stylesheet" href="static/css/styles.css">
+</head>
+<body>
+
+<div class="container">
+    <h2 id="title"></h2>
+    <p id="date"></p>
+    <p id="content"></p>
+
+    <a href="blog.html" class="btn">Back to Blogs</a>
+</div>
+
+<script>
+    const params = new URLSearchParams(window.location.search);
+    const id = params.get("id");
+
+    fetch(`http://127.0.0.1:5000/api/blogs/${id}`)
+        .then(res => res.json())
+        .then(blog => {
+            document.getElementById("title").textContent = blog.title;
+            document.getElementById("date").textContent = "Date: " + blog.created_at;
+            document.getElementById("content").textContent = blog.content;
+        });
+</script>
+
+</body>
+</html>

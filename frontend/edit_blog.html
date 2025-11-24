@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Blog</title>
+    <link rel="stylesheet" href="static/css/styles.css">
+</head>
+<body>
+
+<div class="container">
+    <h2>Edit Blog</h2>
+
+    <form id="editForm">
+        <input type="text" id="title" required>
+        <p></p>
+        <textarea id="content" required></textarea>
+        <p></p>
+        <div style="display: flex; justify-content: center; gap: 10px; margin-top: 10px;">
+            <button type="submit" class="btn">Save Changes</button>
+        </div>
+    </form>
+<p></p>
+    <a href="blog.html" class="btn">Cancel</a>
+</div>
+
+<script>
+    const params = new URLSearchParams(window.location.search);
+    const id = params.get("id");
+
+    // Load existing blog data
+    fetch(`http://127.0.0.1:5000/api/blogs/${id}`)
+        .then(res => res.json())
+        .then(blog => {
+            document.getElementById("title").value = blog.title;
+            document.getElementById("content").value = blog.content;
+        });
+
+    // Save edits
+    document.getElementById("editForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+
+        const updated = {
+            title: document.getElementById("title").value,
+            content: document.getElementById("content").value
+        };
+
+        const response = await fetch(`http://127.0.0.1:5000/api/blogs/${id}`, {
+            method: "PUT",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify(updated)
+        });
+
+        if (response.ok) {
+            alert("Blog updated!");
+            window.location.href = "blog.html";
+        } else {
+            alert("Error updating blog");
+        }
+    });
+</script>
+
+</body>
+</html>
